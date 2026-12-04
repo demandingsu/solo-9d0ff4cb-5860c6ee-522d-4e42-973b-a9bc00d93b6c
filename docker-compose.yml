@@ -1,0 +1,15 @@
+services:
+  typeset:
+    build: .
+    image: manga-typeset:latest
+    container_name: manga-typeset
+    ports:
+      - "8000:8000"
+    volumes:
+      - typeset-data:/app/data
+    environment:
+      TYPESET_DB: /app/data/typeset.db
+    restart: unless-stopped
+
+volumes:
+  typeset-data:

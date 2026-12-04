@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>漫画气泡试排</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>漫画气泡试排</h1>
+  <p class="sub">录入按阅读顺序排列的台词词组与气泡，自动分配并断行；锁定后改尺寸可保住词组与断行。</p>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+
+<main>
+  <section class="panel">
+    <h2>① 台词词组（按阅读顺序）</h2>
+    <div class="form-row">
+      <input id="phrase-speaker" placeholder="说话人" class="w-speaker">
+      <input id="phrase-text" placeholder="台词（一个词组，不拆开）" class="w-text">
+      <button id="btn-add-phrase" class="primary">添加词组</button>
+    </div>
+    <table id="phrase-table">
+      <thead><tr><th>顺序</th><th>说话人</th><th>台词</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>② 气泡</h2>
+    <div class="form-row">
+      <input id="bubble-speaker" placeholder="说话人" class="w-speaker">
+      <input id="bubble-width" type="number" min="1" placeholder="每行字数" class="w-num">
+      <input id="bubble-lines" type="number" min="1" placeholder="行数上限" class="w-num">
+      <button id="btn-add-bubble" class="primary">添加气泡</button>
+    </div>
+    <p class="hint">每个气泡至少放一组台词；词组只进同说话人的气泡。</p>
+  </section>
+
+  <section class="panel">
+    <h2>③ 试排与锁定</h2>
+    <div class="form-row">
+      <button id="btn-auto" class="primary">自动试排</button>
+      <button id="btn-reset">重置排法（解锁并清空归属）</button>
+      <span id="layout-summary" class="summary"></span>
+    </div>
+    <div id="bubble-board" class="board"></div>
+    <p class="hint">
+      <span class="legend changed-box"></span> 改尺寸后归属或断行有变（需重贴）
+      <span class="legend locked-box"></span> 已锁定，词组与断行冻结
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>操作记录（锁定与重排日志）</h2>
+    <ul id="event-log" class="events"></ul>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
